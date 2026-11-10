@@ -127,3 +127,4 @@ flowchart TD
 | **Lead Engineer** | Abhishek | System architecture, RAG logic, deployments | Emergency direct contact |
 | **System Operator** | Beck Operations | Listing updates, FAQ maintenance, log review | Internal ticketing / Ops Slack |
 | **Infrastructure** | DGX Spark Team | Host GPU availability, vLLM inference node | DGX Admin Console |
+

@@ -1,5 +1,18 @@
 """Streamlit web interface for Beck Holiday Homes Listing Intelligence Chatbot."""
 
+import sys
+import os
+from pathlib import Path
+
+# Ensure project root is at the head of sys.path so 'src' can be imported anywhere
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+# Ensure offline flags are set before downstream ML imports
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
 import streamlit as st
 import time
 import json

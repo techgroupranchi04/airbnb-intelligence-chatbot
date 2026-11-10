@@ -205,3 +205,4 @@ df -h ./data/chroma_db
 # NVIDIA GPU telemetry (on DGX Spark)
 nvidia-smi -l 2
 ```
+

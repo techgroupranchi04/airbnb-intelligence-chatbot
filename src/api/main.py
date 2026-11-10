@@ -1,5 +1,18 @@
 """FastAPI application initialization, middleware configuration, and health endpoints."""
 
+import sys
+import os
+from pathlib import Path
+
+# Ensure project root is at the head of sys.path
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+# Ensure offline flags are set before downstream ML imports
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
 import time
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware

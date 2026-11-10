@@ -61,3 +61,4 @@ Maintaining reviewable artifacts across all 6 phases—SRS, RTM, Architecture, A
 1. **Semantic Reranking:** Integrate a cross-encoder reranker (e.g. `cross-encoder/ms-marco-MiniLM-L-6-v2`) to boost retrieval precision on long multi-paragraph reviews.
 2. **Multilingual Guest Support:** Implement dynamic query translation or a multilingual embedding model (`multilingual-e5-base`) to assist international travelers in Spanish, French, and German.
 3. **Automated Continuous Re-Indexing:** Add webhook listener endpoints triggered directly by property management system (PMS) updates to eliminate manual batch re-indexing.
+
