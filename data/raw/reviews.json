@@ -1,0 +1,51 @@
+[
+  {
+    "review_id": "rev_rg_001",
+    "property_id": "prop_rivergrove_002",
+    "reviewer_name": "Marcus L.",
+    "rating": 5,
+    "review_date": "2026-08-12",
+    "review_text": "RiverGrove was the most peaceful getaway we have had in years. The sound of the river from the timber deck and the evening hot tub were absolute highlights. Impeccably clean and well maintained."
+  },
+  {
+    "review_id": "rev_rg_002",
+    "property_id": "prop_rivergrove_002",
+    "reviewer_name": "Elena R.",
+    "rating": 5,
+    "review_date": "2026-09-04",
+    "review_text": "We loved our family stay! The children enjoyed fishing from the private dock, and we spent hours grilling on the deck. Very quiet, serene location away from city bustle."
+  },
+  {
+    "review_id": "rev_rg_003",
+    "property_id": "prop_rivergrove_002",
+    "reviewer_name": "David S.",
+    "rating": 4,
+    "review_date": "2026-09-28",
+    "review_text": "Great nature cabin. The hot tub worked perfectly after long hiking trips. Note that mobile reception is weak, but the cabin Wi-Fi kept us connected."
+  },
+  {
+    "review_id": "rev_dv_001",
+    "property_id": "prop_docevida_003",
+    "reviewer_name": "Sophia B.",
+    "rating": 4,
+    "review_date": "2026-07-22",
+    "review_text": "The ocean views from the private balcony are sensational, and the beach is right across the road. However, late-night traffic and music from the boulevard created noticeable street noise over the weekend."
+  },
+  {
+    "review_id": "rev_dv_002",
+    "property_id": "prop_docevida_003",
+    "reviewer_name": "Julian K.",
+    "rating": 3,
+    "review_date": "2026-08-15",
+    "review_text": "Beautiful house and great spacious rooms. But several guests had trouble working remotely because the Wi-Fi signal drops constantly in the back bedrooms. Also, bring earplugs if you are a light sleeper due to coastal traffic noise."
+  },
+  {
+    "review_id": "rev_dv_003",
+    "property_id": "prop_docevida_003",
+    "reviewer_name": "Amira T.",
+    "rating": 4,
+    "review_date": "2026-09-10",
+    "review_text": "Great spot for a large group holiday. Sunset terrace is fantastic. Recurring issue with street noise late on Friday and Saturday nights, but otherwise a lovely property."
+  }
+]
+

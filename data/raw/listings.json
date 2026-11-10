@@ -1,0 +1,113 @@
+[
+  {
+    "property_id": "prop_sakura_001",
+    "name": "Sakura Tree",
+    "property_type": "Apartment",
+    "description": "Modern high-rise apartment located in the city center with panoramic skyline views.",
+    "room_configuration": {
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "max_guests": 4
+    },
+    "amenities": [
+      "Elevator in building",
+      "High-speed Wi-Fi",
+      "Air conditioning",
+      "Washing machine",
+      "Dedicated workspace",
+      "Fully equipped kitchen"
+    ],
+    "facilities": [
+      "Building gym",
+      "Underground parking space"
+    ],
+    "location_description": "Downtown district, 5-minute walk to Central Metro Station.",
+    "check_in_time": "15:00",
+    "check_out_time": "11:00",
+    "house_rules": [
+      "No smoking indoors",
+      "Quiet hours from 22:00 to 07:00",
+      "No parties or events"
+    ],
+    "policies": {
+      "cancellation": "Moderate: Full refund up to 5 days before check-in.",
+      "pet_friendly": false
+    },
+    "source_file": "listings.json",
+    "updated_at": "2026-10-15T10:00:00Z"
+  },
+  {
+    "property_id": "prop_rivergrove_002",
+    "name": "RiverGrove",
+    "property_type": "Cottage / Cabin",
+    "description": "Peaceful riverside haven surrounded by pine trees, featuring an expansive timber deck and outdoor relaxation.",
+    "room_configuration": {
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "max_guests": 6
+    },
+    "amenities": [
+      "Hot tub",
+      "Outdoor BBQ grill",
+      "Fireplace",
+      "Wi-Fi",
+      "Dishwasher",
+      "Coffee maker"
+    ],
+    "facilities": [
+      "Scenic timber deck overlooking the river",
+      "Private river access dock",
+      "Driveway parking (up to 2 cars)"
+    ],
+    "location_description": "Tranquil countryside setting adjacent to Clear River, 15 miles from the nearest town.",
+    "check_in_time": "16:00",
+    "check_out_time": "10:00",
+    "house_rules": [
+      "Supervise children near river dock at all times",
+      "No open campfires outside designated fire pit",
+      "Quiet hours after 23:00"
+    ],
+    "policies": {
+      "cancellation": "Firm: Full refund up to 14 days before check-in.",
+      "pet_friendly": true
+    },
+    "source_file": "listings.json",
+    "updated_at": "2026-10-18T14:30:00Z"
+  },
+  {
+    "property_id": "prop_docevida_003",
+    "name": "Doce Vida",
+    "property_type": "Coastal Villa",
+    "description": "Sunny Mediterranean-style villa situated near the coastal promenade with private balconies overlooking the ocean.",
+    "room_configuration": {
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "max_guests": 8
+    },
+    "amenities": [
+      "Private ocean-view balcony",
+      "Central air conditioning",
+      "Full kitchen with espresso bar",
+      "Wi-Fi",
+      "Smart TV"
+    ],
+    "facilities": [
+      "Rooftop sun terrace",
+      "Gated courtyard parking"
+    ],
+    "location_description": "Coastal boulevard, 2-minute walk to Sunset Beach and seaside restaurants.",
+    "check_in_time": "15:00",
+    "check_out_time": "11:00",
+    "house_rules": [
+      "No glass containers on the balcony or terrace",
+      "Quiet hours from 23:00 to 08:00"
+    ],
+    "policies": {
+      "cancellation": "Strict: 50% refund up to 7 days before check-in.",
+      "pet_friendly": false
+    },
+    "source_file": "listings.json",
+    "updated_at": "2026-10-20T09:15:00Z"
+  }
+]
+

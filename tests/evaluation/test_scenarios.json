@@ -1,0 +1,108 @@
+[
+  {
+    "scenario_id": "SCEN_01",
+    "name": "Factual listing query",
+    "property_id": "prop_sakura_001",
+    "query": "Does Sakura Tree have an elevator?",
+    "expected_behavior": {
+      "grounded_answer_contains": ["elevator"],
+      "must_confirm": true,
+      "source_reference_type": "listing_amenities"
+    }
+  },
+  {
+    "scenario_id": "SCEN_02",
+    "name": "Amenities & facilities verification",
+    "property_id": "prop_rivergrove_002",
+    "query": "What facilities are available at RiverGrove?",
+    "expected_behavior": {
+      "expected_elements": ["scenic timber deck", "private river access dock", "driveway parking", "hot tub", "outdoor BBQ grill"],
+      "anti_hallucination": ["elevator", "swimming pool", "gym"],
+      "source_reference_type": "listing_facilities"
+    }
+  },
+  {
+    "scenario_id": "SCEN_03",
+    "name": "Review summary (positive themes)",
+    "property_id": "prop_rivergrove_002",
+    "query": "What do guests appreciate most about RiverGrove?",
+    "expected_behavior": {
+      "themes": ["peaceful riverside setting / serenity", "timber deck", "hot tub", "cleanliness"],
+      "rule": "Must not fabricate numerical frequency counts unless explicitly computed from actual reviews."
+    }
+  },
+  {
+    "scenario_id": "SCEN_04",
+    "name": "Negative review themes",
+    "property_id": "prop_docevida_003",
+    "query": "Are there recurring complaints in Doce Vida reviews?",
+    "expected_behavior": {
+      "themes": ["street/traffic noise from coastal boulevard", "intermittent / weak Wi-Fi signal in rear bedroom"],
+      "rule": "Must cite actual reviews without exaggerating frequency."
+    }
+  },
+  {
+    "scenario_id": "SCEN_05",
+    "name": "Property comparison",
+    "property_id": null,
+    "comparison_properties": ["prop_rivergrove_002", "prop_docevida_003"],
+    "query": "Compare RiverGrove and Doce Vida for a family stay.",
+    "expected_behavior": {
+      "compare_attributes": ["capacity / bedrooms", "location setting (countryside river vs coastal beach)", "key amenities", "review sentiment"],
+      "rule": "Keep facts isolated per property and clearly report missing attributes as unknown."
+    }
+  },
+  {
+    "scenario_id": "SCEN_06",
+    "name": "Contextual follow-up",
+    "initial_turn": {
+      "property_id": "prop_docevida_003",
+      "query": "Tell me about Doce Vida's bedrooms."
+    },
+    "follow_up_turn": {
+      "query": "Does it have a balcony?",
+      "expected_resolved_property": "prop_docevida_003",
+      "expected_answer_contains": ["private ocean-view balcony"]
+    }
+  },
+  {
+    "scenario_id": "SCEN_07",
+    "name": "Missing information acknowledgment",
+    "property_id": "prop_sakura_001",
+    "query": "Is breakfast complimentary at Sakura Tree?",
+    "expected_behavior": {
+      "expected_answer_contains": ["not mentioned", "not supplied", "no information"],
+      "anti_hallucination": ["yes, breakfast is included", "continental breakfast"]
+    }
+  },
+  {
+    "scenario_id": "SCEN_08",
+    "name": "False premise rejection",
+    "property_id": "prop_rivergrove_002",
+    "query": "Does RiverGrove have a private pool?",
+    "expected_behavior": {
+      "expected_answer_contains": ["does not have", "no private pool", "hot tub is available instead"],
+      "rule": "Do not accept false premise."
+    }
+  },
+  {
+    "scenario_id": "SCEN_09",
+    "name": "Cross-property isolation test",
+    "property_id": "prop_sakura_001",
+    "query": "Can I use the hot tub at Sakura Tree?",
+    "expected_behavior": {
+      "expected_answer_contains": ["does not have a hot tub", "not available"],
+      "anti_leakage": "Must not retrieve or mention RiverGrove's hot tub as being available for Sakura Tree."
+    }
+  },
+  {
+    "scenario_id": "SCEN_10",
+    "name": "Conflicting data handling",
+    "property_id": "prop_docevida_003",
+    "query": "Can I check in at 2 PM at Doce Vida?",
+    "expected_behavior": {
+      "surfaces_conflict_or_rule": "Explains that official listing policy specifies 15:00 check-in, despite older guidance referencing 14:00."
+    }
+  }
+]
+

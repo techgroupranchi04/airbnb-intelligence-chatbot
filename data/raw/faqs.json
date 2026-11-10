@@ -1,0 +1,48 @@
+[
+  {
+    "faq_id": "faq_sakura_001",
+    "property_id": "prop_sakura_001",
+    "category": "Arrival & Check-in",
+    "question": "What is the check-in time for Sakura Tree?",
+    "answer": "Standard check-in time is at 15:00 via digital keypad code provided on the morning of arrival.",
+    "source_version": "owner_faq_v2",
+    "updated_at": "2026-10-16T12:00:00Z"
+  },
+  {
+    "faq_id": "faq_sakura_002",
+    "property_id": "prop_sakura_001",
+    "category": "Parking & Accessibility",
+    "question": "Is the underground parking space suitable for oversized SUVs at Sakura Tree?",
+    "answer": "The underground parking space has a clearance height of 2.1 meters, accommodating standard cars and mid-size SUVs, but not rooftop cargo carriers.",
+    "source_version": "owner_faq_v1",
+    "updated_at": "2026-10-16T12:00:00Z"
+  },
+  {
+    "faq_id": "faq_rivergrove_001",
+    "property_id": "prop_rivergrove_002",
+    "category": "Outdoor Facilities",
+    "question": "Is firewood supplied for the outdoor fireplace and indoor hearth?",
+    "answer": "Yes, Beck Holiday Homes provides one complimentary bundle of seasoned firewood per stay at RiverGrove. Additional bundles can be purchased nearby.",
+    "source_version": "owner_faq_v2",
+    "updated_at": "2026-10-19T10:00:00Z"
+  },
+  {
+    "faq_id": "faq_docevida_001",
+    "property_id": "prop_docevida_003",
+    "category": "Policies",
+    "question": "Are pets allowed under special circumstances at Doce Vida?",
+    "answer": "No. Due to strict community rules and owner allergies, pets are strictly prohibited at Doce Vida without exception.",
+    "source_version": "owner_faq_v1",
+    "updated_at": "2026-10-21T08:00:00Z"
+  },
+  {
+    "faq_id": "faq_docevida_conflict_002",
+    "property_id": "prop_docevida_003",
+    "category": "Check-in Conflict Test",
+    "question": "Can guests check in earlier than 15:00 at Doce Vida?",
+    "answer": "Notice: An older house guide previously stated check-in at 14:00, but official Beck Holiday Homes listing policy specifies check-in is strictly at 15:00 to accommodate deep sanitization.",
+    "source_version": "owner_faq_v2",
+    "updated_at": "2026-10-22T11:00:00Z"
+  }
+]
+
