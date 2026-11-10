@@ -2,7 +2,7 @@
 ## Project 1: Airbnb Listing Intelligence Chatbot (Beck Holiday Homes)
 
 - **Prepared For:** Abhishek / Engineering Assessment Review Board
-- **Current Status:** Phase 2 Complete & Baselined
+- **Current Status:** Phase 3 Complete & Baselined
 - **Last Updated:** 2026-11-10
 
 ---
@@ -13,7 +13,7 @@
 | :--- | :--- | :--- | :---: | :--- |
 | **1. Requirements** | Approved scope, use cases, functional (FR-01 to FR-14) & non-functional (NFR-01 to NFR-06) requirements, acceptance criteria, traceability matrix (RTM), and data dictionary. | `docs/REQUIREMENTS_SPECIFICATION.md`<br>`docs/RTM.md`<br>`docs/DATA_DICTIONARY.md`<br>`docs/TASK_BOARD.md` | **COMPLETE** | Baselined on Day 2 |
 | **2. Design** | Architecture diagram, component responsibilities, data flow, API contracts, data/vector models, technology rationale, security, DGX Spark inference design, failure modes. | `docs/ARCHITECTURE.md`<br>`docs/API_CONTRACT.md`<br>`docs/DGX_SPARK_INFERENCE_SPEC.md`<br>`docker/docker-compose.yml`<br>`docker/Dockerfile` | **COMPLETE** | Baselined on Day 4 |
-| **3. Coding** | Version-controlled source code, clean modular packages, strict Pydantic validation, error handling, prompt engine, ChromaDB integration, secrets isolation. | `src/ingestion/`<br>`src/vectorstore/`<br>`src/rag/`<br>`src/api/`<br>`src/ui/` | PENDING | Scheduled Day 5–11 |
+| **3. Coding** | Version-controlled source code, clean modular packages, strict Pydantic validation, error handling, prompt engine, ChromaDB integration, secrets isolation. | `src/config.py`<br>`src/ingestion/`<br>`src/vectorstore/`<br>`src/rag/`<br>`src/api/`<br>`src/ui/` | **COMPLETE** | Baselined on Day 11 |
 | **4. Testing** | Test strategy, requirement-to-test mapping, unit tests, 10-scenario evaluation suite (`SCEN_01` to `SCEN_10`), cross-property isolation tests, defect log. | `tests/unit/`<br>`tests/evaluation/run_evals.py`<br>`docs/TEST_REPORT.md` | PENDING | Scheduled Day 12–14 |
 | **5. Documentation** | README, setup instructions, environment config guide, API docs, deployment/runbook, troubleshooting guide, known limitations. | `README.md`<br>`docs/RUNBOOK.md`<br>`docs/TROUBLESHOOTING.md` | PENDING | Scheduled Day 14 |
 | **6. Release & Review** | Reproducible Docker deployment, release checklist, working demonstration, known issues list, retrospective. | `docker/docker-compose.yml`<br>`docs/RELEASE_CHECKLIST.md`<br>`docs/RETROSPECTIVE.md` | PENDING | Scheduled Day 15 |
@@ -48,4 +48,37 @@
   4. **Security & Data Isolation:** Two-tier isolation model (ChromaDB `where={"property_id": {"$eq": target}}` + post-retrieval verification).
   5. **Packaging & Deployment Design:** Multi-stage `docker/Dockerfile` with non-root security UID and `docker/docker-compose.yml` container topology.
 
-**Phase 2 Sign-off:** **PASSED** (Ready to proceed to Phase 3: Coding).
+**Phase 2 Sign-off:** **PASSED**
+
+---
+
+## 4. Phase 3 Audit Record
+
+- **Audit Date:** Day 11 Checkpoint
+- **Review Scope:** Phase 3 — Source Code Implementation & Module Integration
+- **Items Verified:**
+  1. **Configuration & Secrets Isolation:** `src/config.py` using `pydantic-settings`; `.env` git-ignored with `.env.example` reference.
+  2. **Data Ingestion Pipeline (`src/ingestion/`):**
+     - `validator.py`: Strict schema validation with `IngestionValidator` logging malformed records.
+     - `normalizer.py`: DataNormalizer preserving timestamps, ratings, and provenance.
+     - `chunker.py`: SemanticChunker generating deterministic MD5 chunk IDs for idempotent indexing.
+     - `pipeline.py`: IngestionPipeline executing batch loads and indexing 23 chunks across 3 properties in < 1 second.
+  3. **Vector Store & Anti-Leakage Retrieval (`src/vectorstore/`):**
+     - `chroma_manager.py`: Persistent ChromaDB collection with `sentence-transformers/all-MiniLM-L6-v2`.
+     - `retriever.py`: PropertyAwareRetriever enforcing `where={"property_id": {"$eq": target}}` with defensive post-retrieval validation.
+  4. **Intelligence & Prompt Orchestration (`src/rag/`):**
+     - `prompt_templates.py`: Strict system prompt forbidding hallucination, enforcing uncertainty, and requiring citations.
+     - `llm_client.py`: Multi-provider client connecting to live Ollama (`qwen3-coder:30b` at `http://ollama.aikyamarea51.in`) and DGX Spark / vLLM, with an offline grounded heuristic fallback.
+     - `citation_tracker.py`: Formats verifiable citations (`source_type`, `property_id`, `excerpt`, `author`, `date`).
+     - `review_analyzer.py`: Qualitative sentiment extraction avoiding fabricated quantitative counts.
+     - `comparator.py`: Side-by-side comparison matrix with unknown/missing attribute handling.
+     - `session_memory.py`: Multi-turn conversational memory with pronoun and alias resolution.
+     - `engine.py`: Core RAGEngine orchestrator unifying retrieval, context assembly, LLM execution, and citation delivery.
+  5. **API & Presentation Gateways (`src/api/` & `src/ui/`):**
+     - `schemas.py`: Complete Pydantic models for request/response contracts.
+     - `routes.py`: Endpoints for `/api/v1/properties`, `/api/v1/chat`, and `/api/v1/compare`.
+     - `admin_routes.py`: Operator endpoints for `/api/v1/admin/reindex` and `/api/v1/admin/stats` with `X-Admin-Key` authorization.
+     - `main.py`: FastAPI server with CORS, health check, and error handlers.
+     - `app.py`: Streamlit-based web chat UI with property dropdown, comparison view, and citation inspector.
+
+**Phase 3 Sign-off:** **PASSED** (Ready to proceed to Phase 4: Testing & Evaluation).

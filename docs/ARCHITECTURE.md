@@ -231,3 +231,4 @@ The deployment architecture is packaged as a multi-container Docker Compose setu
 - **`vllm` / `dgx_spark` service:** Configured to attach to host NVIDIA GPUs or interact via host networking with the DGX Spark cluster.
 - **Health Checks & Restart Policy:** `unless-stopped` restart policy with HTTP health check probing `/api/v1/health`.
 - **Systemd Service Integration:** Documented systemd unit file for persistent headless background service management on Linux.
+

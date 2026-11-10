@@ -281,3 +281,4 @@ Whenever an endpoint fails or rejects an input, a uniform error envelope is retu
   }
 }
 ```
+
