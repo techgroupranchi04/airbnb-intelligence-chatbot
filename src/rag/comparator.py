@@ -9,7 +9,13 @@ class PropertyComparator:
     """Compares two or more properties across verified attributes and review highlights."""
 
     def __init__(self, retriever: Optional[PropertyAwareRetriever] = None):
-        self.retriever = retriever or PropertyAwareRetriever()
+        self._retriever = retriever
+
+    @property
+    def retriever(self) -> PropertyAwareRetriever:
+        if self._retriever is None:
+            self._retriever = PropertyAwareRetriever()
+        return self._retriever
 
     def compare_properties(
         self,

@@ -4,7 +4,7 @@
 - **Assigned Engineer:** Abhishek
 - **Target Cadence:** 15 Working Days
 - **Baseline Date:** Day 1
-- **Status:** ACTIVE — PHASE 1, PHASE 2 & PHASE 3 COMPLETE
+- **Status:** ACTIVE — PHASE 1, PHASE 2, PHASE 3 & PHASE 4 COMPLETE
 
 ---
 
@@ -17,7 +17,7 @@
 | **M3** | Ingestion, Validation & Vector Indexing | Day 7 | Ingestion pipeline, Pydantic validators, ChromaDB chunking & indexing with zero duplicates. | **DONE** |
 | **M4** | Property-Aware RAG Engine & Citations | Day 11 | Prompt engine, property isolation filter, citation generator, review theme analyzer. | **DONE** |
 | **M5** | Web Chat UI, Context & Error Handling | Day 13 | Interactive web UI, multi-turn session memory, fallback error handling, and comparisons. | **DONE** |
-| **M6** | Final Evaluation, Runbook & Release | Day 15 | 10 benchmark test evaluations, Docker Compose deployment, Runbook, and handover. | PENDING |
+| **M6** | Final Evaluation, Runbook & Release | Day 15 | 10 benchmark test evaluations, Docker Compose deployment, Runbook, and handover. | **DONE** |
 
 ---
 
@@ -43,10 +43,10 @@
 | **TASK-COD-06** | Phase 3 | Review insight analyzer & multi-property comparator | Abhishek | 8 | Day 10 | **DONE** | TASK-COD-05 |
 | **TASK-COD-07** | Phase 3 | FastAPI application routes & session memory manager | Abhishek | 8 | Day 11 | **DONE** | TASK-COD-06 |
 | **TASK-COD-08** | Phase 3 | Lightweight Web Chat UI with property selector & citations| Abhishek | 8 | Day 12 | **DONE** | TASK-COD-07 |
-| **TASK-TST-01** | Phase 4 | Automated unit test suite (ingestion, isolation, chunks) | Abhishek | 8 | Day 12 | TODO | TASK-COD-07 |
-| **TASK-TST-02** | Phase 4 | Automated Section 1.6 benchmark evaluation runner | Abhishek | 8 | Day 13 | TODO | TASK-TST-01 |
-| **TASK-TST-03** | Phase 4 | Cross-property leakage stress test & isolation verification | Abhishek | 4 | Day 13 | TODO | TASK-TST-02 |
-| **TASK-TST-04** | Phase 4 | Latency profiling & DGX Spark resource observations | Abhishek | 4 | Day 14 | TODO | TASK-TST-03 |
+| **TASK-TST-01** | Phase 4 | Automated unit test suite (ingestion, isolation, chunks) | Abhishek | 8 | Day 12 | **DONE** | TASK-COD-07 |
+| **TASK-TST-02** | Phase 4 | Automated Section 1.6 benchmark evaluation runner | Abhishek | 8 | Day 13 | **DONE** | TASK-TST-01 |
+| **TASK-TST-03** | Phase 4 | Cross-property leakage stress test & isolation verification | Abhishek | 4 | Day 13 | **DONE** | TASK-TST-02 |
+| **TASK-TST-04** | Phase 4 | Latency profiling & DGX Spark resource observations | Abhishek | 4 | Day 14 | **DONE** | TASK-TST-03 |
 | **TASK-DOC-01** | Phase 5 | Operations Runbook, Deployment & Troubleshooting Guide | Abhishek | 6 | Day 14 | TODO | TASK-TST-04 |
 | **TASK-REL-01** | Phase 6 | Multi-stage Dockerfile & Docker Compose packaging | Abhishek | 6 | Day 15 | TODO | TASK-DOC-01 |
 | **TASK-REL-02** | Phase 6 | Clean environment deployment verification & demo script | Abhishek | 4 | Day 15 | TODO | TASK-REL-01 |

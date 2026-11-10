@@ -1,5 +1,9 @@
 """Application configuration management using Pydantic Settings."""
 
+import os
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
 from functools import lru_cache
 from typing import Optional
 from pydantic_settings import BaseSettings
