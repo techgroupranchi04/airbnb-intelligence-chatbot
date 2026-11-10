@@ -120,6 +120,20 @@ flowchart TD
 
 ---
 
+### 2.7 Streamlit Execution & PyTorch FileWatcher Conflict
+- **Symptom:** `ModuleNotFoundError: No module named 'src'` or `RuntimeError: Tried to instantiate class '__path__._path'` from `local_sources_watcher.py`.
+- **Root Cause:**
+  1. Streamlit runner executes from `src/ui/`, altering `sys.path[0]`.
+  2. Streamlit's local file watcher attempts to inspect dynamic PyTorch classes in Python 3.12/3.13.
+- **Resolution:**
+  1. Project root is automatically injected into `sys.path` in `src/ui/app.py`.
+  2. Always disable file watching when running Streamlit with PyTorch/sentence-transformers:
+     ```bash
+     streamlit run src/ui/app.py --server.port 8501 --server.fileWatcherType none
+     ```
+
+---
+
 ## 3. Emergency Support Contacts & Escalation Matrix
 
 | Role | Name | Responsibilities | Escalation Channel |

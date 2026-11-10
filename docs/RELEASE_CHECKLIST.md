@@ -66,7 +66,7 @@ python -m unittest tests/unit/test_isolation.py
 
 ### Test 4: Launch Web Chat UI
 ```bash
-streamlit run src/ui/app.py --server.port 8501
+streamlit run src/ui/app.py --server.port 8501 --server.fileWatcherType none
 ```
 *Verification:* Open `http://localhost:8501` to test:
 1. Asking factual queries with citation inspection.
