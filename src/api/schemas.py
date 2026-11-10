@@ -85,3 +85,4 @@ class ReindexResponse(BaseModel):
     total_chunks_indexed: int
     skipped_invalid_records: int
     elapsed_time_sec: float
+

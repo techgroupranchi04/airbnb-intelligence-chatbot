@@ -79,3 +79,4 @@ class VectorChunk(BaseModel):
             "rating": self.rating if self.rating is not None else -1,
             "author_or_category": self.author_or_category or "",
         }
+

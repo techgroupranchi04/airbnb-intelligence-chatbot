@@ -54,3 +54,4 @@ def get_vector_store_stats():
     except Exception as e:
         logger.error(f"Failed to fetch stats: {e}")
         raise HTTPException(status_code=500, detail=f"Failed to fetch vector store stats: {str(e)}")
+

@@ -213,3 +213,4 @@ elif mode == "Operator Admin":
                 report = pipeline.run(reset=True)
                 st.success(f"Ingestion successful! Indexed {report['total_chunks_indexed']} chunks in {report['elapsed_time_sec']}s.")
                 st.json(report)
+

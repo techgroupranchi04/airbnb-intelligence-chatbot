@@ -111,3 +111,4 @@ if __name__ == "__main__":
     pipeline = IngestionPipeline()
     res = pipeline.run(reset=True)
     print(json.dumps(res, indent=2))
+

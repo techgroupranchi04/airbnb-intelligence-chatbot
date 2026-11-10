@@ -41,3 +41,4 @@ class DataNormalizer:
         faq.question = self.clean_text(faq.question)
         faq.answer = self.clean_text(faq.answer)
         return faq
+

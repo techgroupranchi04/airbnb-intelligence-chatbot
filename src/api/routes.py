@@ -104,3 +104,4 @@ def compare_endpoint(request: ComparisonRequest, comparator: PropertyComparator 
     except Exception as e:
         logger.error(f"Comparison execution failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Comparison failed: {str(e)}")
+

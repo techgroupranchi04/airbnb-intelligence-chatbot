@@ -126,3 +126,4 @@ class RAGEngine:
             "inference_provider": provider_used,
             "fallback_used": fallback_used
         }
+

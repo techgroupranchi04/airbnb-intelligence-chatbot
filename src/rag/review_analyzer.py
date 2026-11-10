@@ -51,3 +51,4 @@ class ReviewAnalyzer:
             "contributing_reviewers": reviewer_citations,
             "count_analyzed": len(reviews)
         }
+

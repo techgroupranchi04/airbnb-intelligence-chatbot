@@ -206,3 +206,4 @@ class LLMClient:
             return f"According to the official {primary_chunk.get('metadata', {}).get('content_type', 'records')}: {primary_chunk.get('text', '')}"
 
         return "I could not find specific information answering your question in the authorized listing records."
+

@@ -79,3 +79,4 @@ class IngestionValidator:
                 logger.warning(f"Rejected malformed FAQ record at index {idx}: {e.errors()}")
 
         return valid, invalid
+

@@ -86,3 +86,4 @@ class SessionMemoryManager:
         # Keep last 10 turns
         if len(session.turns) > 10:
             session.turns = session.turns[-10:]
+

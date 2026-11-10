@@ -165,3 +165,4 @@ class PropertyComparator:
             f"5. Guest Insights: Guests at {p1['name']} praise {p1['reviews_positive']}, noting {p1['reviews_negative']}. "
             f"At {p2['name']}, guests highlight {p2['reviews_positive']}, while noting caveats regarding {p2['reviews_negative']}."
         )
+

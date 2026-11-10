@@ -22,3 +22,4 @@ def setup_logger(name: str = "airbnb_chatbot", level: str = "INFO") -> logging.L
 
 
 logger = setup_logger()
+

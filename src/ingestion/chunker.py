@@ -148,3 +148,4 @@ class SemanticChunker:
             date_or_timestamp=faq.updated_at,
             author_or_category=faq.category
         )
+

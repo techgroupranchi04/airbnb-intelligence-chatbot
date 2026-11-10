@@ -61,3 +61,4 @@ class CitationTracker:
             )
 
         return citations
+

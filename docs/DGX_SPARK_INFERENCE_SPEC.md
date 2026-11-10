@@ -32,18 +32,28 @@ In accordance with the **Common Linux and DGX Spark Expectations**, this documen
 ## 3. Model Selection & Serving Architecture
 
 ### 3.1 Model Selection Rationale
-- **Primary Model:** `mistralai/Mistral-7B-Instruct-v0.2` (or `meta-llama/Meta-Llama-3-8B-Instruct`)
-- **Parameters:** 7.24 Billion parameters, Grouped-Query Attention (GQA), 32k context window.
-- **Precision:** FP16 / BF16 (or AWQ 4-bit quantization for resource-constrained environments).
+- **Active Production Model:** `qwen3-coder:30b` served via Ollama cluster (`http://ollama.aikyamarea51.in`)
+- **Local DGX Spark Alternative:** `mistralai/Mistral-7B-Instruct-v0.2` served via vLLM
+- **Parameters:** 30 Billion parameters (Qwen) / 7.24 Billion parameters (Mistral), Grouped-Query Attention (GQA), 32k context window.
+- **Precision:** FP16 / BF16 / AWQ 4-bit quantization.
 - **Justification:**
-  - High performance in strict instruction-following benchmarks.
+  - Superior reasoning and instruction-following fidelity on complex multi-attribute queries.
   - Zero hallucination when conditioned with strict RAG context prompts.
-  - Compact memory footprint (under 16 GB VRAM in FP16, under 6 GB VRAM in AWQ).
-  - Native OpenAI-compatible REST API interface supported by vLLM, TGI, and Ollama.
+  - Native JSON and Markdown structured citation formatting.
+  - Supported via both Ollama native API (`/api/chat`) and OpenAI-compatible REST API (`/v1/chat/completions`).
 
-### 3.2 Serving Engine: vLLM (OpenAI-Compatible Engine)
-The inference service is executed using `vllm` for state-of-the-art PagedAttention, KV cache management, and continuous batching:
+### 3.2 Serving Engine Configuration
 
+#### Option A: Active Ollama Cluster Endpoint
+```bash
+# Environment configuration (.env)
+LLM_PROVIDER=ollama
+OLLAMA_BASE_URL=http://ollama.aikyamarea51.in
+OLLAMA_MODEL=qwen3-coder:30b
+```
+
+#### Option B: Local DGX Spark vLLM Serving
+The local inference service is executed using `vllm` on DGX Spark NVIDIA GPUs:
 ```bash
 python3 -m vllm.entrypoints.openai.api_server \
     --model mistralai/Mistral-7B-Instruct-v0.2 \
@@ -55,10 +65,10 @@ python3 -m vllm.entrypoints.openai.api_server \
     --trust-remote-code
 ```
 
-### 3.3 Serving Endpoints
-- **Health Check:** `GET http://localhost:8000/health`
-- **Models List:** `GET http://localhost:8000/v1/models`
-- **Chat Completions:** `POST http://localhost:8000/v1/chat/completions`
+### 3.3 Verified Live Endpoints
+- **Ollama Tags:** `GET http://ollama.aikyamarea51.in/api/tags` (Verified active: `qwen3-coder:30b`, `beck-*` family)
+- **Ollama Chat:** `POST http://ollama.aikyamarea51.in/api/chat`
+- **DGX Spark OpenAI:** `POST http://localhost:8000/v1/chat/completions`
 
 ---
 
