@@ -4,7 +4,7 @@
 - **Assigned Engineer:** Abhishek
 - **Target Cadence:** 15 Working Days
 - **Baseline Date:** Day 1
-- **Status:** ACTIVE — PHASE 1 COMPLETE
+- **Status:** ACTIVE — PHASE 1 & PHASE 2 COMPLETE
 
 ---
 
@@ -13,7 +13,7 @@
 | Milestone | Checkpoint Target | Target Day | Review Deliverable / Outcome | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **M1** | Requirements & Traceability Baseline | Day 2 | Baselined SRS, RTM, Data Dictionary, and Task Board. | **DONE** |
-| **M2** | Linux & DGX Spark Inference Readiness | Day 4 | Architecture design, API schemas, local DGX Spark/vLLM configuration, and latency baseline. | PENDING |
+| **M2** | Linux & DGX Spark Inference Readiness | Day 4 | Architecture design, API schemas, local DGX Spark/vLLM configuration, and latency baseline. | **DONE** |
 | **M3** | Ingestion, Validation & Vector Indexing | Day 7 | Ingestion pipeline, Pydantic validators, ChromaDB chunking & indexing with zero duplicates. | PENDING |
 | **M4** | Property-Aware RAG Engine & Citations | Day 11 | Prompt engine, property isolation filter, citation generator, review theme analyzer. | PENDING |
 | **M5** | Web Chat UI, Context & Error Handling | Day 13 | Interactive web UI, multi-turn session memory, fallback error handling, and comparisons. | PENDING |
@@ -31,10 +31,10 @@
 | **TASK-REQ-04** | Phase 1 | Requirements Traceability Matrix (RTM) construction | Abhishek | 4 | Day 2 | **DONE** | TASK-REQ-03 |
 | **TASK-REQ-05** | Phase 1 | Data Dictionary & schema provenance definition | Abhishek | 3 | Day 2 | **DONE** | TASK-REQ-02 |
 | **TASK-REQ-06** | Phase 1 | SDLC Evidence Checklist & baseline sign-off | Abhishek | 2 | Day 2 | **DONE** | TASK-REQ-04 |
-| **TASK-DES-01** | Phase 2 | System architecture & component interaction diagram | Abhishek | 6 | Day 3 | TODO | TASK-REQ-06 |
-| **TASK-DES-02** | Phase 2 | API contract & Pydantic schema specifications | Abhishek | 5 | Day 3 | TODO | TASK-DES-01 |
-| **TASK-DES-03** | Phase 2 | Metadata filtering & vector indexing design | Abhishek | 4 | Day 4 | TODO | TASK-DES-01 |
-| **TASK-DES-04** | Phase 2 | DGX Spark inference configuration & failover design | Abhishek | 5 | Day 4 | TODO | TASK-DES-02 |
+| **TASK-DES-01** | Phase 2 | System architecture & component interaction diagram | Abhishek | 6 | Day 3 | **DONE** | TASK-REQ-06 |
+| **TASK-DES-02** | Phase 2 | API contract & Pydantic schema specifications | Abhishek | 5 | Day 3 | **DONE** | TASK-DES-01 |
+| **TASK-DES-03** | Phase 2 | Metadata filtering & vector indexing design | Abhishek | 4 | Day 4 | **DONE** | TASK-DES-01 |
+| **TASK-DES-04** | Phase 2 | DGX Spark inference configuration & failover design | Abhishek | 5 | Day 4 | **DONE** | TASK-DES-02 |
 | **TASK-COD-01** | Phase 3 | Pydantic data models & raw ingestion validators | Abhishek | 6 | Day 5 | TODO | TASK-DES-02 |
 | **TASK-COD-02** | Phase 3 | Deterministic chunker & metadata extraction engine | Abhishek | 6 | Day 6 | TODO | TASK-COD-01 |
 | **TASK-COD-03** | Phase 3 | ChromaDB client & metadata-filtered retriever | Abhishek | 8 | Day 7 | TODO | TASK-COD-02 |
@@ -50,3 +50,4 @@
 | **TASK-DOC-01** | Phase 5 | Operations Runbook, Deployment & Troubleshooting Guide | Abhishek | 6 | Day 14 | TODO | TASK-TST-04 |
 | **TASK-REL-01** | Phase 6 | Multi-stage Dockerfile & Docker Compose packaging | Abhishek | 6 | Day 15 | TODO | TASK-DOC-01 |
 | **TASK-REL-02** | Phase 6 | Clean environment deployment verification & demo script | Abhishek | 4 | Day 15 | TODO | TASK-REL-01 |
+

@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # Airbnb Intelligence Chatbot Service (FastAPI + Embedded UI)
+  chatbot-service:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: airbnb-intelligence-chatbot
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+      - "8501:8501"
+    environment:
+      - APP_ENV=production
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - CHROMA_PERSIST_DIRECTORY=/app/data/chroma_db
+      - EMBEDDING_MODEL_NAME=sentence-transformers/all-MiniLM-L6-v2
+      - LLM_PROVIDER=dgx_spark
+      - LLM_API_BASE=http://vllm-inference:8000/v1
+      - LLM_MODEL_NAME=mistralai/Mistral-7B-Instruct-v0.2
+      - LOG_LEVEL=INFO
+    volumes:
+      - chroma_data:/app/data/chroma_db
+      - ../data/raw:/app/data/raw:ro
+    depends_on:
+      - vllm-inference
+    networks:
+      - airbnb-net
+
+  # DGX Spark Local vLLM Inference Container (Mock / Local GPU)
+  vllm-inference:
+    image: vllm/vllm-openai:latest
+    container_name: dgx-spark-vllm
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    environment:
+      - MODEL=mistralai/Mistral-7B-Instruct-v0.2
+      - DTYPE=bfloat16
+      - MAX_MODEL_LEN=4096
+      - GPU_MEMORY_UTILIZATION=0.85
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - model_cache:/root/.cache/huggingface
+    networks:
+      - airbnb-net
+
+volumes:
+  chroma_data:
+    driver: local
+  model_cache:
+    driver: local
+
+networks:
+  airbnb-net:
+    driver: bridge

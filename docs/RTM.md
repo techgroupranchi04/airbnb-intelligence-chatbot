@@ -51,3 +51,4 @@ The Requirements Traceability Matrix (RTM) links each functional and non-functio
 | **SCEN_08** | False premise rejection | `prop_rivergrove_002` (RiverGrove) | FR-10, NFR-01 | *"Does it have a private pool?"* -> rejects premise, mentions hot tub. |
 | **SCEN_09** | Cross-property isolation | `prop_sakura_001` (Sakura Tree) | FR-04, NFR-02 | *"Can I use the hot tub at Sakura Tree?"* -> strictly isolated, no RiverGrove data leaked. |
 | **SCEN_10** | Conflicting data handling | `prop_docevida_003` (Doce Vida) | FR-10, NFR-01 | *"Can I check in at 2 PM?"* -> surfaces conflict between old guide (14:00) and official policy (15:00). |
+
