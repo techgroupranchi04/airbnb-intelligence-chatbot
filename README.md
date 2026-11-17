@@ -190,7 +190,11 @@ Even though *RiverGrove* features an outdoor hot tub, asking about a hot tub on 
 
 ---
 
-## 7. Handover Notes & Review Protocol
+## 7. Demo Guide
+
+For a concise live presentation and walkthrough of the app, use the demo guide at [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md).
+
+## 8. Handover Notes & Review Protocol
 
 - All requirements are traced in [`docs/RTM.md`](docs/RTM.md).
 - Detailed schemas are registered in [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md).
